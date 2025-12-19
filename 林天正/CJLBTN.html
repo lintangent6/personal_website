@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn{
+            width: 108px; 
+            height: 44px;
+            background-color: #7073f8;
+            font-size: 18px;
+            font-weight:500 ;
+            color: aliceblue;
+            border-radius: 15px;
+            border: none;
+            border-color: #7073f8;
+            cursor: pointer;
+            background: linear-gradient(to right bottom,#286aff,#7274f9,#9f66ff)
+    </style>
+</head>
+<body>
+    <div class="container">
+    <button class="btn">
+    Number +1    
+    </button>
+    <div style="diaplay: flex;gap: 20px;font: size 20px;">
+        <div>Number:</div>
+        <div class="number">0</div>
+        </div>
+        </div>
+
+        <script>
+            const btn =document.querySelector('.btn')
+            const numberPlace=document.querySelector('.number')
+            let num=0
+            btn.addEventListener('click',function(){
+                num = num + 1
+                numberPlace.innerHTML = num
+            })
+        </script>
+</body>
+</html>

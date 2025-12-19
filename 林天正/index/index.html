@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨家乐 - 个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 自定义样式和动画 */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #111827;
+            color: #E5E7EB;
+            overflow-x: hidden;
+        }
+
+        /* 粒子背景画布 */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* 毛玻璃效果 */
+        .backdrop-blur-md {
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        /* 自定义动画 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(96, 165, 250, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+            }
+        }
+        
+        .fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        /* 用于JS触发的动画类 */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 打字机效果 */
+        .typing-effect {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid #60A5FA; /* 光标 */
+            animation: typing 2s steps(20, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #60A5FA; }
+        }
+        
+        /* 图片悬停效果 */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.5s;
+        }
+        .image-container:hover {
+            transform: perspective(1000px) rotateY(5deg) scale(1.05);
+        }
+        .image-container img {
+            transition: transform 0.5s;
+        }
+        .image-container:hover img {
+            transform: scale(1.1);
+        }
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+        .image-container:hover .image-overlay {
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="relative min-h-screen flex items-center justify-center p-4 overflow-hidden">
+        <div class="text-center space-y-6 z-10">
+            <h1 class="text-5xl md:text-7xl font-bold text-white tracking-wider" style="animation: fadeInDown 1s ease-out;">
+                杨家乐
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-300 font-light typing-effect" style="animation-delay: 0.5s;">
+                开发者 | 竞赛选手 | 游戏玩家
+            </p>
+            <a href="#portfolio" class="inline-block mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105"
+               style="animation: fadeInUp 1s ease-out 1s backwards;">
+                了解更多
+            </a>
+        </div>
+    </div>
+
+    <main id="portfolio" class="py-20 px-4 md:px-10">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- 个人简介 -->
+            <section class="mb-24 reveal-card">
+                 <h2 class="text-4xl font-bold text-center mb-12 text-white">关于我</h2>
+                 <div class="flex flex-col md:flex-row items-center gap-12">
+                     <div class="md:w-2/3 text-lg leading-relaxed text-gray-300 space-y-4">
+                         <p>你好！我是杨家乐，一名对技术充满热情的大二学生。</p>
+                         <p>我热衷于通过代码解决复杂问题，享受在算法竞赛中挑战思维极限的快感。同时，我也是一名狂热的游戏爱好者，享受在虚拟世界中不断超越自我的过程。</p>
+                         <p>在校期间，我积极投身于ACM集训队，并有幸在蓝桥杯中取得了一些成绩。丰富的竞赛经验锻炼了我的逻辑思维和问题解决能力。目前，我正在一家软件公司实习，将理论知识应用于实际项目开发中，不断学习和成长。</p>
+                     </div>
+                     <div class="md:w-1/3 flex justify-center">
+                        <div class="image-container shadow-2xl">
+                             <img src="a6752c82f4530965d2400b36dd7c5228.jpg" alt="我的她" class="w-72 h-96 object-cover rounded-xl">
+                             <div class="image-overlay">
+                                 <h3 class="text-white text-2xl font-bold">我的灵感源泉</h3>
+                             </div>
+                        </div>
+                     </div>
+                 </div>
+            </section>
+
+            <!-- 高光时刻 -->
+            <section>
+                <h2 class="text-4xl font-bold text-center mb-12 text-white reveal-card">高光时刻</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 卡片 1: ACM校队 -->
+                    <div class="reveal-card bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="flex items-center gap-4 mb-4">
+                             <div class="bg-blue-500/10 p-3 rounded-full">
+                                <!-- SVG Icon for Code -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                             </div>
+                             <h3 class="text-2xl font-semibold text-white">ACM 校队</h3>
+                        </div>
+                        <p class="text-gray-400">作为校队核心成员，参与高强度算法训练，攻克众多编程难题。</p>
+                    </div>
+
+                    <!-- 卡片 2: 蓝桥杯省一 -->
+                    <div class="reveal-card bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-green-500 hover:shadow-2xl hover:shadow-green-500/20 transition-all duration-300 transform hover:-translate-y-2" style="transition-delay: 100ms;">
+                         <div class="flex items-center gap-4 mb-4">
+                             <div class="bg-green-500/10 p-3 rounded-full">
+                                <!-- SVG Icon for Trophy -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z" /></svg>
+                             </div>
+                             <h3 class="text-2xl font-semibold text-white">蓝桥杯省一</h3>
+                        </div>
+                        <p class="text-gray-400">在全国性的编程竞赛中脱颖而出，荣获省级一等奖。</p>
+                    </div>
+
+                    <!-- 卡片 3: 开发实习 -->
+                    <div class="reveal-card bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-purple-500 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 transform hover:-translate-y-2" style="transition-delay: 200ms;">
+                         <div class="flex items-center gap-4 mb-4">
+                             <div class="bg-purple-500/10 p-3 rounded-full">
+                                <!-- SVG Icon for Briefcase -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                             </div>
+                             <h3 class="text-2xl font-semibold text-white">软件开发实习</h3>
+                        </div>
+                        <p class="text-gray-400">大二期间即参与真实项目开发，积累宝贵的工程经验。</p>
+                    </div>
+
+                    <!-- 卡片 4: 国服关羽 -->
+                    <div class="reveal-card bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-red-500 hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 transform hover:-translate-y-2" style="transition-delay: 300ms;">
+                        <div class="flex items-center gap-4 mb-4">
+                             <div class="bg-red-500/10 p-3 rounded-full">
+                                <!-- SVG Icon for Sword/Game -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1.75l-2.42 5.02L4 8l4.47 4.17L7.06 18l4.94-2.88L16.94 18l-1.41-5.83L20 8l-5.58-1.23L12 1.75zM12 12v10"/></svg>
+                             </div>
+                             <h3 class="text-2xl font-semibold text-white">国服关羽</h3>
+                        </div>
+                        <p class="text-gray-400">在热门游戏中，凭借顶尖操作与意识，荣获国服顶尖玩家称号。</p>
+                    </div>
+
+                    <!-- 卡片 5: 超级凤凰蛋 -->
+                    <div class="reveal-card bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-yellow-500 hover:shadow-2xl hover:shadow-yellow-500/20 transition-all duration-300 transform hover:-translate-y-2" style="transition-delay: 400ms;">
+                        <div class="flex items-center gap-4 mb-4">
+                             <div class="bg-yellow-500/10 p-3 rounded-full">
+                                <!-- SVG Icon for Crown/Rank -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 16l1-9l4-4l4 4l1 9M3 20h18M10 16v4m4-4v4"/></svg>
+                             </div>
+                             <h3 class="text-2xl font-semibold text-white">超级凤凰蛋 Top 5000</h3>
+                        </div>
+                        <p class="text-gray-400">在另一款游戏中也取得了骄人战绩，跻身服务器前列。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer class="text-center py-8 mt-16 border-t border-gray-800">
+        <p class="text-gray-500">&copy; 2025 杨家乐. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 粒子背景动画
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        // 获取鼠标位置
+        const mouse = {
+            x: null,
+            y: null,
+            radius: (canvas.height/120) * (canvas.width/120)
+        }
+
+        window.addEventListener('mousemove', 
+            function(event){
+                mouse.x = event.x;
+                mouse.y = event.y;
+            }
+        );
+
+        // 创建粒子
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color){
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            // 绘制单个粒子
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#38BDF8';
+                ctx.fill();
+            }
+            // 检查粒子位置，鼠标位置，移动粒子
+            update() {
+                // 检查粒子是否仍在画布内
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                // 检查碰撞检测 - 鼠标位置 / 粒子位置
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < mouse.radius + this.size){
+                    if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                        this.x += 10;
+                    }
+                    if (mouse.x > this.x && this.x > this.size * 10) {
+                        this.x -= 10;
+                    }
+                    if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                        this.y += 10;
+                    }
+                    if (mouse.y > this.y && this.y > this.size * 10) {
+                        this.y -= 10;
+                    }
+                }
+                // 移动粒子
+                this.x += this.directionX;
+                this.y += this.directionY;
+                // 绘制粒子
+                this.draw();
+            }
+        }
+        
+        // 创建粒子数组
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++){
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 0.4) - 0.2;
+                let directionY = (Math.random() * 0.4) - 0.2;
+                let color = '#38BDF8';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // 动画循环
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0,0,innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        // 绘制连接线
+        function connect(){
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle='rgba(56,189,248,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // 窗口大小调整事件
+        window.addEventListener('resize',
+            function(){
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                mouse.radius = ((canvas.height/80) * (canvas.height/80));
+                init();
+            }
+        );
+        // 鼠标移出窗口
+        window.addEventListener('mouseout', 
+            function(){
+                mouse.x = undefined;
+                mouse.y = undefined;
+            }
+        )
+
+        init();
+        animate();
+
+
+        // 滚动显示动画
+        const revealElements = document.querySelectorAll('.reveal-card');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 可选：动画执行一次后停止观察
+                    // revealObserver.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.1 // 元素进入视口10%时触发
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+    </script>
+</body>
+</html>

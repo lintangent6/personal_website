@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+
+<body>
+    <div class="container">
+        <button class="btn" onclick="changeImage()">
+        点亮猴面包
+        </button>
+        <div class="number-container" >
+            你点亮了
+        <div></div>
+        <div class = "number">0</div>
+    </div>
+
+
+    <script>
+        let number = 0;
+        function changeImage(){
+            number++;
+            document.querySelector('.number').innerHTML = number;
+        
+        //console.log("欢迎你来到猴面包的世界！");
+        let message = "";
+        
+        if(number==1){
+                console.log("🍈🍈🍈🍈");
+                let name = prompt("我应该怎么称呼您？");
+                console.log("你好呀！");
+                console.log(name);
+                console.log("欢迎来到猴面包的世界！");
+                //message = prompt("点亮猴面包，对猴面包的树说说话吧！");
+                
+            }
+        else if(number==3){
+                
+                console.log("🍈🍈🍈🍈🍈");
+                console.log("你真是猴面包的粉丝！");
+                message = prompt("可以谈谈你喜欢猴面包的理由吧！");
+
+            }
+        else if(number==50){
+                console.log("🍈🍈🍈🍈🍈🍈🍈🍈🍈🍈");
+                console.log("Wow！");
+
+            }
+        else if(number==100){
+               console.log("🍈🍈🍈🍈🍈🍈🍈🍈🍈🍈🍈🍈🍈");                
+               console.log("LUCKY YOU！");
+            }
+           
+        console.log("你是第"+number+"个点亮猴面包的人！");
+        console.log(message);
+        }
+        
+    </script>
+
+
+    
+
+
+    <h1>猴面包的树</h1>
+    <div>
+
+        <p>大家看过猴面包的树的书吗？</p>
+        <p>可能大多数人听说过猴面包树，但没听说过猴面包的树。</p>
+        <p>我是在微信读书遇见她的书的，并开始了解她不同的经历和看法</p>
+        <p>我想给大家推荐她的书。</p>
+    </div>
+     <h1>介绍</h1>
+     <div>
+        <p>旅行作家，数据科学家，致力于环球旅行，记录世界各地风俗文化和小人物故事，被读者评价
+        “文风像三毛，行为像徐霞客”。</p>
+     </div>     
+
+     <h1>作品</h1>
+     <div>
+        <p>《马德里：这世界需要更多的理想主义者》</p>
+        <p>《塞尔维亚：他们都爱中国人》</p>
+        <p>《尼斯：你不必那么好，但也没那么糟》</p>
+        <p>《不想上班，在巴黎公园晒太阳》</p>
+        <p>《朝圣之路：即使失去所有，你也要走自己的道路》</p>
+
+     </div>
+    <div>
+        <a href="https://www.baidu.com">
+
+        
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn{
+            width: 180px;
+            height: 44px;
+            background-color: rgb(29, 170, 202);
+            font-size: 18px;
+            font-weight: 500;
+            color: antiquewhite;
+
+            border-radius:15px ;
+
+            border: none;
+            cursor: pointer;
+
+            background: linear-gradient(to right botton,#286aff ，#aa34c7);
+        }
+
+
+
+
+        body{
+            background: url('./2.jpg') no-repeat;
+            background-size: cover;
+
+        }
+    </style>
+</head>
+    <div class="container">
+        <button class="btn">
+        猴面包的树
+        </button>
+        
+        
+    </div>
+
+
+
+
+    
+
+<div>
+
+
+
+    
+
+    <script>
+        const btn = document.querySelector('.btn');
+        const numberPlace = document.querySelector('.number');
+        let num = 0
+
+        btn.addEventListener('click',()=>{
+            num = num + 1;
+            console.log('当前计数',num);
+            numberPlace.innerHTML = num;
+        });
+    </script>
+</body>
+</html>
+<div>
+
+

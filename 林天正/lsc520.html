@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: url("https://s3.bmp.ovh/imgs/2025/11/05/b1167eeba9420f45.jpg") no-repeat fixed;
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(231, 136, 190, 0.5);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 20px;
+            width: 50%;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .modal img {
+            max-width: 100%;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .btn {
+            width:108px;
+            height:44px;
+            background-color: rgb(255, 205, 231);
+            font-size: 18xp;
+            font-weight: 500;
+            color:rgb(147, 172, 194);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+             
+           }
+           .any {
+            width:108px;
+            height:55px;
+            background-color: rgb(255, 205, 231);
+            font-size: 18xp;
+            font-weight: 500;
+            color:rgb(167, 168, 235);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+           }
+    </style>
+</head>
+<body>
+    <h1> 🎉欢迎大家来到阿尼亚的小屋🎉</h1>
+    <h2> 👉🏻👈🏻你也是来找阿尼亚玩的吗？👉🏻👈🏻</h2>
+    <h3> 🤫偷偷告诉你:"见到你阿尼亚好开心呀!🌟"</h3>
+    <h3> 想要多多了解阿尼亚的话,可以试试点点下面的选项哦～</h3>
+    <h3> 点一下试试呗🥺</h3>
+    <select id="optionSelect" onchange="showModal()">
+        <option value="">-- 阿尼亚在此 --</option>
+        <option value="a">阿尼亚的小狗🐶</option>
+        <option value="b">阿尼亚的朋友👧🏻</option>
+        <option value="c">阿尼亚的妈妈爸爸👩🏻‍❤️‍👨🏼</option>
+        <option value="d">阿尼亚“讨厌”的“同学”💞</option>
+    </select>
+
+    <!-- 弹窗容器 -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <img id="modalImg" src="" alt="内容图片"> <!-- 修正：去掉标签名前的空格 -->
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+
+    <script>
+        // 弹窗元素
+        const modal = document.getElementById("myModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalImg = document.getElementById("modalImg");
+        const modalText = document.getElementById("modalText");
+
+        // 选项对应的数据（仅存储图片URL，去掉<img>标签）
+        const optionData = {
+            a: {
+                title: "邦德狗狗",
+                img: "https://s3.bmp.ovh/imgs/2025/11/05/cfce557e55016c58.jpg", // 修正：仅保留URL
+                text: "福杰家的小狗，原本是军事研究的实验体，拥有预知未来的能力。在被恐怖分子利用为炸弹犬的时候遇到了阿尼亚，最终成为了福杰家的一员。"
+            },
+            b: {
+                title: "贝姬",
+                img: "https://s3.bmp.ovh/imgs/2025/11/05/4f10d3d69eeeddf4.jpg", // 修正：仅保留URL
+                text: "阿尼亚的同班同学，军火公司老板的女儿。入学当日，误以为阿尼亚是为了自己而揍达米安，随后与阿尼亚成为了朋友。"
+            },
+            c: {
+                title: "约尔&劳埃德",
+                img: "https://s3.bmp.ovh/imgs/2025/11/05/ad4d01759be99371.jpg", // 修正：仅保留URL
+                text: "一名杀手，人称“荆棘公主”，一名间谍，代号“黄昏”。两人为了各自的目的而结为夫妻，组成了一个温馨的家庭。"
+            },
+            d: {
+                title: "达米安",
+                img: "https://s3.bmp.ovh/imgs/2025/11/05/aaa9098de2e33354.jpg", // 修正：仅保留URL
+                text: "达米安是阿尼亚的同班同学，性格傲娇。虽然表面上对阿尼亚很冷漠，甚至讨厌，但内心其实非常在意阿尼亚，见到阿尼亚会脸红。"
+            }
+        };
+
+        // 显示弹窗
+        function showModal() {
+            const selected = document.getElementById("optionSelect").value;
+            if (!selected) return; // 未选择则不显示
+
+            // 填充弹窗内容
+            const data = optionData[selected];
+            modalTitle.textContent = data.title;
+            modalImg.src = data.img; // 此时赋值的是正确的图片URL
+            modalText.textContent = data.text;
+
+            // 显示弹窗
+            modal.style.display = "block";
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            modal.style.display = "none";
+            // 重置下拉框选择
+            document.getElementById("optionSelect").value = "";
+        }
+
+        // 点击弹窗外部关闭
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+    <div>
+        <h2>如果你想继续了解阿尼亚的故事，试试点击下面的按钮吧⬇️</h2>
+        <div class ="container">
+            <button class="any">
+                <a href="https://www.bilibili.com/bangumi/play/ss46085?spm_id_from=333.337.0.0">阿尼亚的故事📖</a>
+            </button>
+         <div style="display:flex;gap: 20px;font-size: 20px; font-weight:300;       ">   
+    </div>
+    </div>
+    <h3>点点下面的好运按钮，让阿尼亚带给你好运吧！</h3>
+    <h4>数值越高，阿尼亚带给你的好运越多哦！</h4>
+    <div class="container">
+       <button class="btn">
+          好运🍀+1
+       </button> 
+       <div style="display:flex;gap: 20px;font-size: 20px; font-weight:300;
+       ">
+       <div>今日好运值：</div>
+       <div class="number">0</div>
+    </div>
+    </div>
+
+
+<script>
+    const btn = document.querySelector('.btn')
+    
+    const numberPlace = document.querySelector('.number')
+    let num = 0
+    btn.addEventListener('click', function() {
+        num = num + 1
+        numberPlace.innerHTML = num
+    })
+
+</script>
+</body>
+</html>

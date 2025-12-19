@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         html, body {
+            height: 100%; 
+            margin: 0;
+        }
+        .box{
+            height: 100%;
+            background-image:url(./背景图.jpg) ;
+           background-size: cover;
+            background-repeat: no-repeat;
+           background-position: center;
+           display: flex;   
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+        }
+         .btn {
+            width: 300px;
+            height: 44px;
+            font:normal 500 30px 幼圆 ;
+            color: rgb(253, 254, 254);  /* 字体颜色 */
+            /* background-color: bisque; */
+            border-radius: 20px;
+            border: none;
+            cursor: pointer; /*鼠标样式*/
+            background: linear-gradient(to right bottom,rgb(150, 248, 216),rgba(108, 204, 241, 0.667));
+            display: flex;/*弹性盒子*/
+            justify-content: center;/*弹性布局 主轴*/
+            align-items: center;/*交叉轴*/
+            text-decoration: none; /* 下划线 */
+         }
+         .btnbtn {
+            width: 250px;
+            height: 40px;
+            font: normal 500 20px 幼圆;
+            background: linear-gradient(to right bottom, rgb(255, 200, 221), rgba(255, 150, 200, 0.8));
+        }
+    </style>
+     
+
+</head>
+<body>
+    <!-- <a href=""></a> -->
+    <div class="box">
+        <h1>玉桂狗</h1>
+     <h2>基本信息</h2>
+     <strong>姓名</strong>玉桂狗（大耳狗）
+     <br>
+     <strong>英文名</strong>Cinnamoroll
+     <br>
+     <strong>性别</strong>男
+     <br>
+     <strong>生日</strong>3月6日，诞生于遥远天空的白云上
+     <br>
+     <strong>设计者</strong>由设计者奥村美幸于2001年设计，2003年名称统一为大耳狗
+     <br>
+     <strong>身份</strong>咖啡肉桂店的招牌吉祥物，品川区观光大使
+     <br>
+     <strong>外形特征</strong>通体雪白，拥有蓬松的蓝色大耳朵和卷曲如肉桂卷的尾巴，可通过耳朵飞行
+     <br>
+     <strong>性格爱好</strong>性格沉静、温柔，喜欢趴在客人膝盖上睡觉，最喜欢吃肉桂卷，常在咖啡馆凉台上午休
+     <br>
+     <img src="微信图片_20251013185120_156_1.jpg" width="800px" > <!-- 居中？ -->
+     <br>
+     <br>
+     <br>
+
+     <button class="btnbtn" id="toggleBtn">点击查看详细故事</button>
+        <div class="hidden-content" id="storyContent">
+     <h2>大耳狗：孤独星之子的治愈使命</h2>
+     大耳狗诞生于宇宙中的甜点彗星，因彗星撞击云层二坠落到地球。被咖啡馆老板发现时，他蜷缩成玉桂卷形状，耳朵上残留着星尘。
+     三丽鸥官方设定集《Cinnamoroll:The  Stellar Guide》提到，他的真实身份是星之国的王子,因寻找失落的治愈之星而失落人间。
+     <!-- 文字图片？ -->
+     <p>
+     《云端的约定》
+     <br>
+     大耳狗为修复被黑暗能量污染的彩虹桥，与朋友踏上收集七色甜点的冒险，最终用玉桂卷的香气净化了黑暗。</p>
+     《星尘记忆》
+     <br>
+     揭示其王室身份，与反派Black    Coffe伯爵争夺星之国宝藏，最终领悟到真正的力量源自内心的温暖。
+      </div>
+     <br>
+     <br>
+     <br>
+     <a href="third.html" class="btn">
+        大耳狗的友友们
+     </a>
+    </div>
+
+    <script>
+        // 显示隐藏
+        // 访问元素 事件监听
+         document.getElementById('toggleBtn').addEventListener('click', function() {
+            // 获取元素
+            const storyContent = document.getElementById('storyContent');
+            // 为了修改按钮文字
+            const toggleBtn = document.getElementById('toggleBtn'); 
+
+            if (storyContent.style.display === 'block') {
+                 storyContent.style.display = 'none';
+                //  如果显示就隐藏
+                toggleBtn.textContent = '点击查看详细故事';
+                // 同时改文字
+            } 
+            else {
+                storyContent.style.display = 'block';
+                toggleBtn.textContent = '隐藏故事内容';
+            }
+        });
+
+    </script>
+</body>
+</html>

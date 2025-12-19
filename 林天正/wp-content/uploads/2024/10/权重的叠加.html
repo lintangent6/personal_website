@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 复合选择器权重叠加 */
+        /* (0,0,1) */
+        li {
+            color: red;
+        }
+
+        /* (0,0,2) */
+        ul li {
+            color: green;
+        }
+
+        /* (0,1,1) */
+        .nav li {
+            color: pink;
+        }
+        /* 继承就是一坨臭屎 */
+    </style>
+</head>
+<body>
+    <ul class="nav">
+        <li>肆虐的寒冰</li>
+        <li>肆虐的寒冰</li>
+        <li>肆虐的寒冰</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>暨南大学管理实践协会技术部</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link
+        href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+        rel="stylesheet"
+    >
+    <style>
+        #back-to-top:hover {
+            box-shadow: 0 0 25px #fff;
+            background: linear-gradient(to right bottom, #cde3f9, #2283d3) !important;
+        }
+
+        /* 滚动条轨道 */
+        ::-webkit-scrollbar {
+            width: 5px;
+            /* 滚动条宽度（变窄） */
+
+        }
+
+
+        ::-webkit-scrollbar-track {
+            background: transparent !important;
+            /* 透明背景 */
+            width: 2px;
+        }
+
+        /* 滚动条滑块 */
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #fbf7fa, #2196f3, #262736);
+
+            width: 2px;
+
+        }
+
+        /* 隐藏滚动条箭头（上下按钮） */
+        ::-webkit-scrollbar-button {
+            display: none;
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+            background-color: #0f172a;
+            /* Slate 900 */
+            color: #e2e8f0;
+            /* Slate 200 */
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            /* Slate 800 with 50% opacity */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            /* Slate 700 with 50% opacity */
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(71, 85, 105, 0.8);
+            /* Slate 600 with 80% opacity */
+        }
+
+        .hero-bg {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 52% 99%, hsla(355, 98%, 76%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.1) 0px, transparent 50%);
+        }
+
+        .highlight-text {
+            color: #60a5fa;
+            /* Blue 400 */
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            /* Blue 600 */
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6;
+            /* Blue 500 */
+        }
+
+        .section-title {
+            color: #f8fafc;
+            /* Slate 50 */
+        }
+    </style>
+
+    <style>
+        /* Interactive Spotlight Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle at var(--x, 50vw) var(--y, 50vh),
+                    rgba(45, 128, 255, 0.15),
+                    transparent 30%);
+            transition: background 0.1s ease;
+        }
+
+        /* Pulsing Button Animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+
+        .hero-bg .btn-primary,
+        #join .btn-primary {
+            animation: pulse 2s infinite;
+        }
+
+        /* Shimmering Title Effect */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .hero-bg .bg-clip-text {
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Enhanced Glass Card Hover with Glowing Border */
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 1.5rem;
+            border: 2px solid transparent;
+            background: linear-gradient(120deg, #818cf8, #3b82f6) border-box;
+            -webkit-mask:
+                linear-gradient(#fff 0 0) padding-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Animated Underline for Nav Links */
+        header nav a {
+            position: relative;
+        }
+
+        header nav a:not(.btn-primary)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #60a5fa;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        header nav a:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-white">JNU管协技术部</h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a
+                    href="#about"
+                    class="text-slate-300 hover:text-white transition"
+                >关于我们</a>
+                <a
+                    href="#recruitment"
+                    class="text-slate-300 hover:text-white transition"
+                >招新标准</a>
+                <a
+                    href="#positions"
+                    class="text-slate-300 hover:text-white transition"
+                >岗位方向</a>
+                <a
+                    href="#plan"
+                    class="text-slate-300 hover:text-white transition"
+                >未来计划</a>
+                <a
+                    href="#join"
+                    class="btn-primary text-white font-semibold py-2 px-4 rounded-full"
+                >加入我们</a>
+            </nav>
+            <button
+                id="mobile-menu-button"
+                class="md:hidden text-white"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16m-7 6h7"
+                    />
+                </svg>
+            </button>
+        </div>
+        <div
+            id="mobile-menu"
+            class="hidden md:hidden px-6 pb-4"
+        >
+            <a
+                href="#about"
+                class="block py-2 text-slate-300 hover:text-white transition"
+            >关于我们</a>
+            <a
+                href="#recruitment"
+                class="block py-2 text-slate-300 hover:text-white transition"
+            >招新标准</a>
+            <a
+                href="#positions"
+                class="block py-2 text-slate-300 hover:text-white transition"
+            >岗位方向</a>
+            <a
+                href="#plan"
+                class="block py-2 text-slate-300 hover:text-white transition"
+            >未来计划</a>
+            <a
+                href="#join"
+                class="mt-2 block text-center btn-primary text-white font-semibold py-2 px-4 rounded-full"
+            >加入我们</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-bg min-h-screen flex items-center justify-center text-center pt-20">
+            <div class="container mx-auto px-6">
+                <h2
+                    class="text-4xl md:text-6xl font-bold text-white leading-tight"
+                    data-aos="fade-down"
+                >
+                    暨南大学管理实践协会
+                    <span
+                        class="block mt-2 md:mt-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-teal-400"
+                    >技术部</span>
+                </h2>
+                <p
+                    class="text-lg md:text-xl text-slate-300 mt-6 max-w-2xl mx-auto"
+                    data-aos="fade-up"
+                    data-aos-delay="200"
+                >
+                    我们是技术的探索者，是创意的实现者。在这里，代码与思想碰撞，构建未来的无限可能。
+                </p>
+                <a
+                    href="#join"
+                    class="mt-10 inline-block btn-primary text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transform hover:scale-105 transition-transform"
+                    data-aos="zoom-in"
+                    data-aos-delay="400"
+                >
+                    立即加入
+                </a>
+            </div>
+        </section>
+
+        <section
+            id="about"
+            class="py-20"
+        >
+            <div class="container mx-auto px-6 ">
+                <h3
+                    class="section-title text-3xl font-bold text-center mb-12"
+                    data-aos="fade-up"
+                >关于我们</h3>
+                <div
+                    class="glass-card p-8 md:p-12 mb-10"
+                    data-aos="fade-up"
+                    data-aos-duration="600"
+                >
+                    <h4 class="text-2xl font-bold text-center text-white mb-8">部长寄语</h4>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/3 text-center">
+                            <img
+                                src="https://s3.bmp.ovh/imgs/2025/09/28/90c7ba1f331eee97.jpg"
+                                alt="部长头像"
+                                class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-slate-600"
+                            >
+                            <p class="text-slate-300"><span class="font-semibold text-white">性格:</span> 大方自信、细腻、善于沟通协调
+                            </p>
+                            <p class="text-slate-300 mt-2"><span class="font-semibold text-white">爱好:</span> 地平线、唱歌、小提琴
+                            </p>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-slate-300 leading-relaxed mb-6">
+                                欢迎大家来到管协技术部！我深信技术的力量能够改变世界，也坚信每个有热情的人都能在这里找到属于自己的舞台。我们不仅学习前沿技术，更注重解决实际问题。无论你基础如何，只要你怀揣梦想，我们都欢迎你的加入！
+                            </p>
+                            <h5 class="font-semibold text-white mb-3">个人荣誉与经历:</h5>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-slate-400">
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>校级大创立项负责人</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>中国好创意大赛国家二等奖</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>东方创意之星省赛铜奖</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>蓝桥杯三等奖</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>认证软件设计师</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>前端开发实习经验</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-8 md:p-12"
+                    data-aos="fade-up"
+                    data-aos-duration="600"
+                >
+                    <h4 class="text-2xl font-bold text-center text-white mb-3">部长寄语</h4>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/3 text-center">
+                            <img
+                                src="https://s3.bmp.ovh/imgs/2025/09/28/d0ea097c7a58d719.jpg"
+                                alt="部长头像"
+                                class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-slate-600"
+                            >
+                            <p class="text-slate-300"><span class="font-semibold text-white">性格:</span> 活泼开朗 沉默寡言
+                            </p>
+                            <p class="text-slate-300 mt-2"><span class="font-semibold text-white">爱好:</span> 篮球 rap
+                            </p>
+                        </div>
+                        <a
+                            href=""
+                            target="_blank"
+                        ></a>
+                        <div class="md:w-2/3">
+                            <p class="text-slate-300 leading-relaxed mb-6">
+                                坚持一波
+                            </p>
+                            <h5 class="font-semibold text-white mb-3">个人荣誉与经历:</h5>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-slate-400">
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>国服关羽</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>超级凤凰蛋5000名</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>蓝桥杯省一等奖</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>ACM校队</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>个人网站搭建</li>
+                                <li class="flex items-center"><svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-5 w-5 mr-2 text-blue-400"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>软件开发实习经验</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="recruitment"
+            class="py-20 bg-slate-900/50"
+        >
+            <div class="container mx-auto px-6">
+                <h3
+                    class="section-title text-3xl font-bold text-center mb-12"
+                    data-aos="fade-up"
+                >我们希望你...</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="glass-card p-8 text-center"
+                        data-aos="fade-up"
+                        data-aos-delay="100"
+                    >
+                        <div class="mb-4 inline-block p-4 bg-blue-500/10 rounded-full"><svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-8 w-8 text-blue-400"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                                />
+                            </svg></div>
+                        <h4 class="text-xl font-bold text-white mb-2">基础技术能力</h4>
+                        <p class="text-slate-400">有编程基础是加分项，但不是必须。我们更看重你的潜力。</p>
+                    </div>
+                    <div
+                        class="glass-card p-8 text-center border-2 border-blue-500 shadow-blue-500/20 shadow-lg"
+                        data-aos="fade-up"
+                        data-aos-delay="200"
+                    >
+                        <div class="mb-4 inline-block p-4 bg-blue-500/10 rounded-full"><svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-8 w-8 text-blue-400"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                                />
+                            </svg></div>
+                        <h4 class="text-xl font-bold text-white mb-2">极强的学习能力与主动性</h4>
+                        <p class="text-slate-400 font-semibold text-lg"><span class="highlight-text">这是最重要的！</span></p>
+                        <p class="text-slate-400">技术日新月异，我们希望你能主动探索，保持成长。</p>
+                    </div>
+                    <div
+                        class="glass-card p-8 text-center"
+                        data-aos="fade-up"
+                        data-aos-delay="300"
+                    >
+                        <div class="mb-4 inline-block p-4 bg-blue-500/10 rounded-full"><svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-8 w-8 text-blue-400"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                            </svg></div>
+                        <h4 class="text-xl font-bold text-white mb-2">解决问题的思维</h4>
+                        <p class="text-slate-400">遇到bug是先DeepSeek还是先放弃？我们欣赏刨根问底的精神。</p>
+                    </div>
+                    <div
+                        class="glass-card p-8 text-center"
+                        data-aos="fade-up"
+                        data-aos-delay="100"
+                    >
+                        <div class="mb-4 inline-block p-4 bg-blue-500/10 rounded-full"><svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-8 w-8 text-blue-400"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                />
+                            </svg></div>
+                        <h4 class="text-xl font-bold text-white mb-2">团队沟通与协作</h4>
+                        <p class="text-slate-400">好的产品是团队的结晶。我们期待你能清晰表达，高效协作。</p>
+                    </div>
+                    <div
+                        class="glass-card p-8 text-center"
+                        data-aos="fade-up"
+                        data-aos-delay="200"
+                    >
+                        <div class="mb-4 inline-block p-4 bg-blue-500/10 rounded-full"><svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-8 w-8 text-blue-400"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                                />
+                            </svg></div>
+                        <h4 class="text-xl font-bold text-white mb-2">持续的热情</h4>
+                        <p class="text-slate-400">热爱是最好的老师。对技术的热情将是你不断前进的动力。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="positions"
+            class="py-20"
+        >
+            <div class="container mx-auto px-6">
+                <h3
+                    class="section-title text-3xl font-bold text-center mb-12"
+                    data-aos="fade-up"
+                >我们的岗位方向</h3>
+                <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div
+                        class="glass-card p-8"
+                        data-aos="zoom-in-up"
+                    >
+                        <h4 class="text-2xl font-bold text-white mb-4">开发工程师</h4>
+                        <p class="text-slate-300 mb-6">参与具体项目 coding，负责前后端开发、算法设计等。</p>
+                        <span class="font-semibold text-blue-400">#Backend</span>
+                        <span class="font-semibold text-teal-400 ml-2">#Frontend</span>
+                        <span class="font-semibold text-indigo-400 ml-2">#Algorithm</span>
+                    </div>
+                    <div
+                        class="glass-card p-8"
+                        data-aos="zoom-in-up"
+                        data-aos-delay="150"
+                    >
+                        <h4 class="text-2xl font-bold text-white mb-4">产品运营</h4>
+                        <p class="text-slate-300 mb-6">负责用户需求调研、产品功能设计、项目宣传推广和用户体验优化。</p>
+                        <span class="font-semibold text-rose-400">#ProductManager</span>
+                        <span class="font-semibold text-amber-400 ml-2">#Operation</span>
+                    </div>
+                    <div
+                        class="glass-card p-8"
+                        data-aos="zoom-in-up"
+                        data-aos-delay="300"
+                    >
+                        <h4 class="text-2xl font-bold text-white mb-4">UI/UX 设计</h4>
+                        <p class="text-slate-300 mb-6">负责项目界面设计，打造美观易用的产品，提升用户体验。</p>
+                        <span class="font-semibold text-violet-400">#UI</span>
+                        <span class="font-semibold text-pink-400 ml-2">#UX</span>
+                        <span class="font-semibold text-cyan-400 ml-2">#Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="plan"
+            class="py-20 bg-slate-900/50"
+        >
+            <div class="container mx-auto px-6">
+                <h3
+                    class="section-title text-3xl font-bold text-center mb-12"
+                    data-aos="fade-up"
+                >下学期计划：Tech Odyssey</h3>
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-slate-700 hidden md:block"></div>
+
+                        <div class="md:flex items-center w-full mb-8">
+                            <div class="md:w-1/2 md:pr-8">
+                                <div
+                                    class="glass-card p-6"
+                                    data-aos="fade-right"
+                                >
+                                    <p class="text-sm text-blue-400 font-semibold mb-1">STEP 01</p>
+                                    <h4 class="text-xl font-bold text-white mb-2">技术分享与学习</h4>
+                                    <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                        <li>Python 爬虫教学</li>
+                                        <li>抢课脚本原理与架构解析</li>
+                                        <li>网站开发实战（Next.js/Vue）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="hidden md:block md:w-1/2 md:pl-8"></div>
+                        </div>
+
+                        <div class="md:flex flex-row-reverse items-center w-full mb-8">
+                            <div class="md:w-1/2 md:pl-8">
+                                <div
+                                    class="glass-card p-6"
+                                    data-aos="fade-left"
+                                >
+                                    <p class="text-sm text-blue-400 font-semibold mb-1">STEP 02</p>
+                                    <h4 class="text-xl font-bold text-white mb-2">项目实战：管协官网搭建</h4>
+                                    <p class="text-slate-300">
+                                        学以致用，我们将共同从零到一搭建属于我们自己的官方网站，运用前沿前端技术，展示部门风采。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="hidden md:block md:w-1/2 md:pr-8"></div>
+                        </div>
+
+                        <div class="md:flex items-center w-full">
+                            <div class="md:w-1/2 md:pr-8">
+                                <div
+                                    class="glass-card p-6 border-2 border-blue-500 shadow-blue-500/20 shadow-lg"
+                                    data-aos="fade-right"
+                                >
+                                    <p class="text-sm text-blue-400 font-semibold mb-1">🌟 KEY PROJECT</p>
+                                    <h4 class="text-xl font-bold text-white mb-2">AI 智能体家教项目</h4>
+                                    <p class="text-slate-300 font-semibold mb-2">我们的旗舰项目，旨在打造一款能真正赋能教育的AI产品。</p>
+                                    <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                        <li><span class="font-medium text-slate-200">学生端:</span> 错题整理、知识点归纳、定制化试卷生成。
+                                        </li>
+                                        <li><span class="font-medium text-slate-200">教师端:</span> 辅助探索命题方向，挖掘新颖题目。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="hidden md:block md:w-1/2 md:pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="join"
+            class="py-20 text-center"
+        >
+            <div class="container mx-auto px-6">
+                <h3
+                    class="section-title text-4xl font-bold"
+                    data-aos="zoom-in"
+                >准备好开启你的技术之旅了吗？</h3>
+                <p
+                    class="text-slate-300 text-lg mt-4 max-w-2xl mx-auto"
+                    data-aos="zoom-in"
+                    data-aos-delay="100"
+                >
+                    我们正在寻找像你一样，对技术充满热情、渴望创造的伙伴。不要犹豫，现在就加入我们，一起用代码改变世界！</p>
+                <div
+                    class="mt-10"
+                    data-aos="zoom-in"
+                    data-aos-delay="200"
+                >
+                    <a
+                        href="https://wj.qq.com/s2/24127926/a5d5/"
+                        class="btn-primary text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform"
+                    >
+                        点击报名
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-slate-900/50 border-t border-slate-800">
+        <div class="container mx-auto px-6 py-6 text-center text-slate-500">
+            <p>&copy; 2024 JNU Management Practice Association Technology Department. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 创建按钮元素
+            const backToTopBtn = document.createElement('button');
+            backToTopBtn.id = 'back-to-top';
+            backToTopBtn.innerHTML = '返回顶部'; // 改为箭头更直观
+            document.body.appendChild(backToTopBtn);
+
+            // 初始样式设置
+            backToTopBtn.style.position = 'fixed';
+            backToTopBtn.style.bottom = '40px';
+            backToTopBtn.style.right = '40px';
+            backToTopBtn.style.width = '100px';
+            backToTopBtn.style.height = '60px';
+            backToTopBtn.style.borderRadius = '10px';
+            backToTopBtn.style.display = 'flex';
+            backToTopBtn.style.alignItems = 'center';
+            backToTopBtn.style.justifyContent = 'center';
+            backToTopBtn.style.zIndex = '99';
+            backToTopBtn.style.opacity = '0';
+            backToTopBtn.style.visibility = 'hidden';
+            backToTopBtn.style.transition = 'all 0.3s ease-in-out';
+            backToTopBtn.style.background = 'linear-gradient(to right bottom, #64b4f5, #0f172a)';
+            backToTopBtn.style.color = '#fff';
+            backToTopBtn.style.fontWeight = '600';
+            backToTopBtn.style.border = '0px solid white';
+            backToTopBtn.style.outline = 'none';
+            backToTopBtn.style.cursor = 'pointer';
+
+
+            // 滚动事件监听
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 1200) { // 降低触发阈值
+                    backToTopBtn.style.opacity = '1';
+                    backToTopBtn.style.visibility = 'visible';
+                } else {
+                    backToTopBtn.style.opacity = '0';
+                    backToTopBtn.style.visibility = 'hidden';
+                }
+            });
+
+            // 点击事件
+            backToTopBtn.addEventListener('click', function () {
+                scrollToTop(600); // 600ms内完成
+            });
+
+            // 动画滚动函数
+            function scrollToTop(duration) {
+                const start = window.pageYOffset;
+                const startTime = performance.now();
+
+                function animateScroll(currentTime) {
+                    const elapsedTime = currentTime - startTime;
+                    const progress = Math.min(elapsedTime / duration, 1);
+                    window.scrollTo(0, start * (1 - easeInOutCubic(progress)));
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animateScroll);
+                    }
+                }
+
+                requestAnimationFrame(animateScroll);
+            }
+
+            // 缓动函数
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+        });
+        // 3. 初始化 AOS
+        AOS.init({
+            duration: 800, // 动画持续时间
+            once: true,    // 动画只播放一次
+        });
+
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu on link click
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+
+        const pointer = document.querySelector('.pointer');
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let currentX = targetX;
+        let currentY = targetY;
+        let rad = 0;
+        let targetRad = 0;
+        let lastTime = 0;
+
+        function updatePointer() {
+            const now = performance.now();
+            const deltaTime = Math.min(now - lastTime, 100) / 1000;
+            lastTime = now;
+
+            // 1. Position easing (no changes here)
+            currentX += (targetX - currentX) * (deltaTime * 15);
+            currentY += (targetY - currentY) * (deltaTime * 15);
+
+            // 2. Get a STABLE direction vector
+            // We use the difference between the target and the current (smoothed) position
+            const dx = targetX - currentX;
+            const dy = targetY - currentY;
+
+            // Only update the target angle if the pointer is actually moving
+            if (Math.abs(dx) + Math.abs(dy) > 0.1) {
+                targetRad = Math.atan2(dx, -dy);
+            }
+
+            // 3. Apply EASING to the rotation
+            const angleDiff = ((targetRad - rad + Math.PI) % (Math.PI * 2)) - Math.PI;
+            // We multiply by a smoothing factor (e.g., deltaTime * 10)
+            rad += angleDiff * (deltaTime * 10);
+
+            pointer.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rad}rad)`;
+            requestAnimationFrame(updatePointer);
+        }
+        updatePointer();
+
+        window.addEventListener('mousemove', (e) => {
+            // The listener now ONLY updates the target position.
+            // All rotation logic is handled in the animation loop for stability.
+            targetX = e.clientX;
+            targetY = e.clientY;
+        });
+    </script>
+
+    <script>
+        // Interactive Spotlight Effect
+        window.addEventListener('mousemove', e => {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        });
+    </script>
+</body>
+
+</html>

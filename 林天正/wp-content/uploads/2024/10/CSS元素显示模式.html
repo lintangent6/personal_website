@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            /* width: 200px; */
+            /* 宽度默认是父级宽度的100% */
+            height: 200px;
+
+            background-color: pink;
+            display: inline;
+        }
+        span{
+            width: 202px;
+            height: 200px;
+            background-color: pink;
+            display: inline-block;
+        }
+        input{
+            width: 120px;
+            height: 200px;
+            background-color: gray;
+        }
+
+        a{
+            width: 202px;
+            height: 50px;
+            background-color: pink;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    块元素:
+    <br>
+    <h1></h1>
+    <h2></h2>
+    <h3></h3>
+    <h4></h4>
+    <h5></h5>
+    <h6></h6>
+    <p></p>
+    <div>我是王者</div>
+    <ol></ol>
+    <li></li>
+    <ul></ul>
+    文字类的元素不能使用块级元素
+    <p><div>这里有问题</div></p>
+    <h1><div>这里也有问题</div></h1>
+
+    行内元素:
+    <br>
+    <span>pink</span> <strong>平如意符</strong>
+    <span>pink</span> <strong>哈哈哈哈</strong>
+    <br>
+    高宽直接设置无效
+    <br>
+    默认宽度为本身内容宽度
+    链接里面不能再放链接
+    特殊情况下&lta&gt可以放块级元素 但是给&lta&gt转化一下块级模式最安全
+
+    行内块元素:
+    <br>
+    <input type="text">
+    <input type="text">
+
+    元素显示模式转换
+    <br>
+    <a href="https://www.baidu.com">MyHTML</a>
+
+    <div>我是块级元素</div>
+
+    <span>转换为行内块元素</span>
+</body>
+</html>

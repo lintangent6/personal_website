@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    html, body {
+            height: 100%; 
+            margin: 0;
+            /* padding:0 */
+            border: 3px dotted pink;
+        }
+         .box{
+            height: 100%;
+            background-image:url(./背景图.jpg) ;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;   
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            overflow: auto;
+        }
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+    <strong>卡布奇诺</strong>
+     <br>
+     Cappuccino喜欢悠闲自在地在屋里午睡。是个好吃的男孩小狗仔，是大耳狗的best朋友。
+     <br>
+     <strong>摩卡</strong>
+     <br>
+     Mocha喜欢打扮聊天，很温柔，会照顾他人，在朋友中扮演大姐的角色。
+     <br>
+     <strong>缪克</strong>
+     <br>
+     Milk喜欢吸奶嘴，一被拿掉奶嘴马上会哭的女孩。时常撒娇，非常喜爱大耳狗，希望有一天能像大耳狗那样在天空中飞。
+     <br>
+     <strong>波隆</strong>
+     <br>
+     Poron乘坐科尔内而来的神秘小狗女孩。像云一样柔软的耳朵和天蓝色的丝带是魅力点，有着和玉桂一样的蓝色眼睛。
+     <br>
+     <img src="玉桂狗4.jpg"  width="400px">
+      <br>
+        <button onclick="showMessage()">点击查看问候</button>
+      </div>
+    <script>
+        // 警示框
+        function showMessage() {
+            alert("你好！欢迎来到玉桂狗的朋友们的世界！");
+        }
+        // 控制台
+        window.onload=function(){
+            console.log("142857")
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin:0;
+        }
+        strong {
+            color: red;
+        }
+        .left,
+        .right {
+            float: left;
+            width: 200px;
+            height: 150px;
+            background-color: pink;
+            text-align: center;
+            line-height: 150px;
+        }
+        .right {
+            float: right;
+        }
+        .top {
+            width: 300px;
+            height: 300px;
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <p> 
+        1.标准流:
+        块级元素独占一行 从上向下顺序排列
+        行内元素会从左到右顺序排列
+        <br>
+        2.浮动
+        可以改变标签默认的排列方式
+        最典型应用 :可以让多个块级元素一行内排列显示
+        <br>
+        3.定位
+        <br>
+        网页布局第一准则:
+        <strong>多个块级元素纵向排列找标准流,多个块级元素横向排列找浮动</strong>
+    </p>
+
+    <div class="left">
+        QWERT
+    </div>
+
+    <div class="right">
+        ASDFG
+    </div>
+
+    <!-- <h4> 浮动特性(重难点)</h4>
+    <p>1.浮动的元素会脱离标准流的控制移动到指定位置</p>
+    <br>
+    <p>浮动的盒子不再保留原先的位置</p>
+    <br>
+    <p>2.浮动的元素会一行内显示并且元素顶部对齐</p>
+    <br>
+    <p>3.浮动的元素会有行内块元素的特性</p> -->
+    <div class="top">
+        这个会被覆盖!!!
+    </div>
+    浮动元素经常和标准流父级搭配使用
+    <br>
+    先用标准流的父元素排列上下位置,
+    之后内部子元素采取浮动排列左右位置,
+    符合网页布局第一准侧.
+
+    浮动就是纯漂浮 后面的会占据漂浮处地面的位置
+    就是像排队占位
+</body>
+</html>

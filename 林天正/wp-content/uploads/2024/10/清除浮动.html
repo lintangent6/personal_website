@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 方法四*/
+        /* .clearfix:before,
+        .clearfix:after {
+            content:"";
+            display: table;
+        }
+        .clearfix:after {
+            clear: both;
+        } */
+
+
+        .box {
+            /*方法二*/
+            /* overflow: hidden; */
+            /*无法显示溢出的部分*/
+            width: 800px;
+            border: 1px solid blue;
+            margin:0 auto
+        }
+        .damao {
+            float: left;
+            width: 300px;
+            height: 200px;
+            background-color: purple;
+        }
+        .ermao {
+            float: left;
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+        .footer {
+            height: 200px;
+            background-color: black;
+        }
+        /* .clear {
+            clear: both;
+        } */
+
+        /*方法三*/
+        /* .clearfix:after {
+            content:"";
+            display: block;
+            height: 0;
+            clear: both;
+            visibility: hidden;
+        } */
+
+    </style>
+</head>
+<body>
+    <h1>为什么要清除浮动?</h1>
+    <ul>
+        <li>父级没高度</li>
+        <li>子盒子浮动了</li>
+        <li>影响下面布局</li>
+    </ul>
+    <h4>清除浮动方法</h4>
+    <ul>
+        <li>额外标签法(隔墙法)</li>
+        <li>父级添加overflow属性</li>
+        <li>父级添加after伪元素</li>
+        <li>父级添加双伪元素</li>
+    </ul>
+
+    <div class="box clearfix">
+        <div class="damao">大猫</div>
+        <div class="ermao">二毛</div>
+        <!-- 方法一 新增盒子必须是块级元素 -->
+        <!-- <div class="clear"></div> -->
+    </div>
+
+    <div class="footer">
+
+    </div>
+</body>
+</html>
